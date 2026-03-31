@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartRail AI System
 
 A modern, intelligent Railway Reservation Management System built with Python (Flask) and MySQL. This system features dynamic pricing, AI waitlist prediction, smart seat allocation, and anti-bot validation.
@@ -37,3 +38,6 @@ A modern, intelligent Railway Reservation Management System built with Python (F
 - **Dynamic Pricing**: If you book enough tickets to cross 50% of the train's capacity, the price will automatically increase.
 - **Smart Allocation**: When booking, make sure to add one passenger with Age > 60. The backend logs will prioritize them for a Lower Berth.
 - **Admin Panel**: Visit `http://127.0.0.1:5000/admin` to see the live metrics dashboard.
+=======
+# Railway-Reservation-Management-System
+>>>>>>> d55f23e8904ae2b5a0e16b270122974c78cfd29d
