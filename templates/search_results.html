@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative min-h-screen bg-white overflow-hidden py-16">
+    <!-- Memphis Elements -->
+    <div class="absolute inset-0 bg-dots opacity-[0.08]"></div>
+    
+    <!-- Plus Marks -->
+    <div class="absolute top-20 right-[15%] text-[#f8827e] font-black text-4xl hidden lg:block tracking-widest">+ +</div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 slide-up-anim">
+        <div class="mb-16 border-b-8 border-slate-900 pb-8 relative inline-block">
+            <h4 class="text-xl md:text-2xl font-bold tracking-[0.4em] uppercase text-slate-500 mb-2">Available Trains</h4>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase" style="text-shadow: 4px 4px 0px rgba(200,205,215,0.7);">
+                {{ src }} <span class="text-[#f8827e]">→</span> {{ dest }}
+            </h1>
+            <div class="absolute -right-8 -top-8 w-16 h-16 memphis-purple border-[3px] border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex items-center justify-center -z-10 rotate-12"></div>
+        </div>
+
+        <div class="grid gap-8">
+            {% for r in results %}
+            <div class="bg-white border-[3px] border-slate-900 rounded-[1.5rem] p-5 md:p-6 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:shadow-[12px_12px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center space-x-4 mb-2">
+                            <span class="text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1 bg-[#fdc500] text-slate-900 border-[2px] border-slate-900 rounded-lg shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">{{ r.train_code }}</span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight uppercase">{{ r.train_name }}</h3>
+                        </div>
+                        <div class="flex items-center text-slate-500 text-sm font-black uppercase tracking-widest mt-4">
+                            <svg class="w-5 h-5 mr-2 text-[#b4a3f7] stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            Departs {{ r.departure_time }}
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-start md:items-end">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Base Fare</div>
+                        <div class="text-3xl font-black text-slate-900">₹{{ "{:,.2f}".format(r.dynamic_price|float) }}</div>
+                    </div>
+
+                    <div class="flex-shrink-0 mt-4 md:mt-0 xl:p-2">
+                        <a href="{{ url_for('booking', train_code=r.train_code, src=src, dest=dest, date=date, price=r.dynamic_price) }}" 
+                           class="block w-full text-center px-8 py-3 border-[3px] border-slate-900 text-sm font-black rounded-xl text-white bg-[#f8827e] shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] transition-all hover:translate-y-1 hover:translate-x-1 uppercase tracking-widest">
+                            Book It
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-20 bg-white border-[4px] border-slate-900 border-dashed rounded-[2rem]">
+                <h3 class="text-3xl font-black text-slate-900 uppercase">No Direct Routes</h3>
+                <p class="text-slate-500 mt-2 font-bold tracking-widest uppercase text-sm">Station combination not matching today.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- System Recommendations -->
+        {% if recommendations %}
+        <div class="mt-20 pt-16 border-t-[4px] border-slate-900" style="animation-delay: 0.2s;">
+            <div class="flex items-center mb-10">
+                <div class="w-12 h-12 bg-[#b4a3f7] border-[3px] border-slate-900 rounded-xl mr-4 flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] -rotate-6">
+                    <svg class="w-6 h-6 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="text-3xl font-black text-slate-900 uppercase tracking-tighter">
+                    Alternate Options
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for rec in recommendations %}
+                <div class="bg-white border-[4px] border-slate-900 rounded-[1.5rem] p-6 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(30,41,59,1)] transition-all relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-[#fdc500] rounded-full border-[3px] border-slate-900 opacity-20 group-hover:scale-150 transition duration-500 pointer-events-none"></div>
+                    <h4 class="font-black text-2xl text-slate-900 uppercase tracking-tight relative z-10">{{ rec.train_name }}</h4>
+                    <p class="text-[12px] font-black text-[#f8827e] mt-2 uppercase tracking-widest relative z-10">Departs at {{ rec.departure_time }}</p>
+                    <p class="text-sm text-slate-600 mt-4 font-bold border-t-[2px] border-slate-900 pt-4 relative z-10">Bound for <span class="text-slate-900 uppercase">{{ rec.to_station }}</span></p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

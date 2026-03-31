@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailSync - Official Booking Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-white text-slate-800 font-['Outfit'] antialiased">
+
+<nav class="bg-white sticky top-0 z-50 border-b-[4px] border-slate-900 shadow-[0px_8px_0px_0px_rgba(30,41,59,1)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            
+            <!-- Brand -->
+            <div class="flex items-center space-x-10">
+                <a href="{{ url_for('index') }}" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-[#fdc500] rounded-lg border-[3px] border-slate-900 flex items-center justify-center transform group-hover:rotate-12 transition shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">
+                        <svg class="w-6 h-6 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </div>
+                    <span class="text-2xl font-black text-slate-900 tracking-tighter">RailSync<span class="text-[#f8827e]">.</span></span>
+                </a>
+                
+                <!-- Desktop Menus -->
+                <div class="hidden lg:flex items-center space-x-8 text-[12px] font-black text-slate-400 uppercase tracking-widest">
+                    <a href="{{ url_for('index') }}" class="hover:text-[#f8827e] transition">Book Train</a>
+                    <a href="{{ url_for('pnr_status') }}" class="hover:text-[#b4a3f7] transition">PNR Status</a>
+                </div>
+            </div>
+
+            <!-- User Menu -->
+            <div class="flex items-center space-x-5">
+                <div class="hidden md:flex items-center text-[11px] font-black text-slate-400 uppercase tracking-widest px-4 py-1 bg-slate-50 rounded-full border-[2px] border-slate-900 shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">
+                    Official Portal
+                </div>
+                
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}" class="flex items-center bg-[#b4a3f7] text-slate-900 px-5 py-2 rounded-lg text-[13px] font-black hover:bg-[#a392e6] border-[2px] border-slate-900 transition shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] hover:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-0.5">
+                         {{ session.get('name')[:10] }}
+                    </a>
+                    <a href="{{ url_for('logout') }}" class="text-[11px] font-black text-slate-400 hover:text-red-500 uppercase tracking-widest pl-2">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="flex items-center bg-[#f8827e] text-white px-6 py-2 rounded-lg border-[3px] border-slate-900 text-[13px] font-black hover:bg-[#e06b67] transition shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] hover:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-0.5 group">
+                        Sign In
+                    </a>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+</nav>
+
+<div class="p-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="max-w-7xl mx-auto rounded-lg p-4 mb-4 text-sm {% if category == 'error' %}bg-red-50 text-red-600 border border-red-200{% else %}bg-green-50 text-green-600 border border-green-200{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-white border-t-8 border-slate-900 py-16 mt-20 text-center text-sm relative overflow-hidden">
+    <div class="absolute inset-0 bg-dots opacity-[0.05]"></div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10">
+        <p class="font-black text-slate-900 mb-4 tracking-widest text-[8px] uppercase border-2 border-slate-900 px-3 py-1 inline-block rounded-md shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">RailSync Official</p>
+        <p class="mb-6 text-slate-500 font-bold uppercase tracking-wider text-xs">Helping people travel reliably and comfortably.</p>
+        <p class="font-black text-slate-400">&copy; 2026 RailSync. Built for speed.</p>
+    </div>
+</footer>
+
+</body>
+</html>

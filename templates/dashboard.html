@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative min-h-screen bg-white overflow-hidden py-10">
+    <!-- Memphis Background -->
+    <div class="absolute inset-0 bg-dots opacity-[0.08]"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 slide-up-anim">
+        
+        <div class="md:flex md:items-end md:justify-between border-b-[4px] border-slate-900 pb-8 mb-12">
+            <div class="flex-1 min-w-0 pr-8">
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase" style="text-shadow: 4px 4px 0px rgba(200,205,215,0.7);">
+                    Command Center
+                </h2>
+                <p class="mt-4 text-[12px] font-black uppercase tracking-widest text-[#f8827e]">Authorized Access: {{ session.get('name') }}</p>
+            </div>
+            <div class="mt-8 md:mt-0 flex shrink-0">
+                <a href="{{ url_for('index') }}" class="inline-flex items-center px-8 py-4 border-[4px] border-slate-900 rounded-[1.5rem] shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] text-[12px] font-black uppercase tracking-widest text-slate-900 bg-[#fdc500] hover:bg-[#eab300] transition-all hover:translate-y-1 hover:translate-x-1">
+                    Book New Train
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white border-[4px] border-slate-900 rounded-[2rem] shadow-[16px_16px_0px_0px_rgba(30,41,59,1)] relative overflow-hidden">
+            <div class="px-8 py-6 border-b-[4px] border-slate-900 flex justify-between items-center bg-slate-50">
+                <h3 class="text-2xl font-black text-slate-900 uppercase">Your Network</h3>
+                <span class="text-[10px] font-black text-slate-900 bg-[#fdc500] border-[2px] border-slate-900 px-3 py-1 rounded uppercase tracking-[0.2em] shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">{{ tickets|length }} Total Records</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-left">
+                    <thead class="bg-slate-900 text-white border-b-[4px] border-slate-900">
+                        <tr>
+                            <th scope="col" class="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em]">Route</th>
+                            <th scope="col" class="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em]">Vehicle</th>
+                            <th scope="col" class="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em]">PNR Marker</th>
+                            <th scope="col" class="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em]">Clearance</th>
+                            <th scope="col" class="px-8 py-5 text-[10px] font-black uppercase tracking-[0.2em] text-right">Access</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y-[3px] divide-slate-900">
+                        {% for t in tickets %}
+                        <tr class="hover:bg-[#b4a3f7]/10 transition-colors">
+                            <td class="px-8 py-6 whitespace-nowrap">
+                                <div class="font-black text-slate-900 mb-1 flex items-center text-lg uppercase tracking-tight">
+                                    {{ t.start_station }} 
+                                    <svg class="w-4 h-4 mx-2 text-[#f8827e] stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                    {{ t.dest_station }}
+                                </div>
+                                <div class="text-[#b4a3f7] text-[10px] font-black uppercase tracking-widest">{{ t.journey_date }}</div>
+                            </td>
+                            <td class="px-8 py-6 whitespace-nowrap">
+                                <div class="font-black text-slate-900 uppercase tracking-tight">{{ t.train_name }}</div>
+                                <div class="text-[10px] inline-block bg-white border-[2px] border-slate-900 text-slate-900 px-2 py-0.5 rounded shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] font-black mt-2 uppercase tracking-tight">{{ t.train_code }}</div>
+                            </td>
+                            <td class="px-8 py-6 whitespace-nowrap">
+                                <span class="font-black text-slate-900 tracking-widest text-lg">{{ t.pnr }}</span>
+                            </td>
+                            <td class="px-8 py-6 whitespace-nowrap">
+                                {% if t.status == 'Confirmed' %}
+                                    <span class="px-3 py-1.5 inline-flex text-[10px] font-black rounded border-[2px] border-slate-900 bg-[#b4a3f7] text-slate-900 uppercase tracking-widest shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] rotate-[-2deg]">Confirmed</span>
+                                {% else %}
+                                    <span class="px-3 py-1.5 inline-flex text-[10px] font-black rounded border-[2px] border-slate-900 bg-slate-200 text-slate-500 uppercase tracking-widest shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">Waitlisted</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-8 py-6 whitespace-nowrap text-right">
+                                <a href="{{ url_for('ticket_details', pnr=t.pnr) }}" class="inline-flex items-center justify-center px-6 py-3 border-[3px] border-slate-900 text-[10px] font-black text-white bg-slate-900 rounded-[1rem] hover:bg-slate-700 hover:-translate-y-1 transition-all uppercase tracking-[0.2em] shadow-[4px_4px_0px_0px_rgba(248,130,126,1)] hover:shadow-[6px_6px_0px_0px_rgba(248,130,126,1)]">
+                                    View Ticket
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="px-8 py-20 text-center border-t-[3px] border-slate-900">
+                                <div class="max-w-md mx-auto">
+                                    <div class="w-16 h-16 bg-[#fdc500] rounded-xl border-[4px] border-slate-900 mx-auto flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] mb-6 transform rotate-3">
+                                        <svg class="w-8 h-8 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    </div>
+                                    <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tighter">No Active Hardware</h3>
+                                    <p class="text-[12px] font-black uppercase text-slate-400 mt-2 tracking-widest">Your sector is currently clear.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

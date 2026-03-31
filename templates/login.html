@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative min-h-[85vh] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+    <!-- Memphis Elements -->
+    <div class="absolute inset-0 bg-dots opacity-[0.08]"></div>
+    <div class="absolute top-10 left-10 w-48 h-48 memphis-coral blot-float hidden md:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 memphis-purple blot-float hidden md:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]" style="animation-delay: -5s;"></div>
+    
+    <!-- Plus Marks -->
+    <div class="absolute top-[20%] right-[20%] text-[#fdc500] font-black text-4xl hidden lg:block tracking-widest">+ +</div>
+
+    <div class="w-full max-w-md relative z-10 slide-up-anim">
+        <!-- Main Form Container -->
+        <div class="bg-white border-[4px] border-slate-900 rounded-[2rem] p-8 md:p-12 shadow-[16px_16px_0px_0px_rgba(30,41,59,1)] hover:shadow-[20px_20px_0px_0px_rgba(30,41,59,1)] transition-all">
+            
+            <div class="text-center mb-10">
+                <div class="w-16 h-16 bg-[#fdc500] rounded-xl border-[4px] border-slate-900 mx-auto flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] mb-6 transform -rotate-3">
+                    <svg class="w-8 h-8 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <h2 class="text-4xl font-black text-slate-900 tracking-tighter uppercase">Login</h2>
+                <p class="mt-2 text-[10px] font-black tracking-[0.2em] uppercase text-slate-400">
+                    Access your RailSync Terminal
+                </p>
+            </div>
+
+            <form class="space-y-6" action="{{ url_for('login') }}" method="POST">
+                <div class="space-y-4">
+                    <div>
+                        <label for="email" class="block text-[12px] font-black text-slate-900 uppercase tracking-widest mb-2">Email Address</label>
+                        <input id="email" name="email" type="email" required class="w-full px-5 py-4 border-[3px] border-slate-900 rounded-[1rem] bg-slate-50 text-slate-900 font-bold focus:ring-0 focus:border-[#f8827e] focus:bg-white transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] placeholder-slate-400" placeholder="user@example.com">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-[12px] font-black text-slate-900 uppercase tracking-widest mb-2 flex justify-between">
+                            <span>Password</span>
+                        </label>
+                        <input id="password" name="password" type="password" required class="w-full px-5 py-4 border-[3px] border-slate-900 rounded-[1rem] bg-slate-50 text-slate-900 font-bold focus:ring-0 focus:border-[#f8827e] focus:bg-white transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] placeholder-slate-400" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-[#f8827e] text-white font-black text-xl py-5 rounded-[1rem] border-[4px] border-slate-900 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] hover:shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] hover:translate-y-1 hover:translate-x-1 transition-all uppercase tracking-widest">
+                        Punch In
+                    </button>
+                </div>
+            </form>
+            
+            <p class="mt-8 text-center text-[12px] font-black text-slate-500 uppercase tracking-widest">
+                New user? 
+                <a href="{{ url_for('signup') }}" class="text-[#b4a3f7] hover:text-[#f8827e] underline decoration-2 transition">Sign Up</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

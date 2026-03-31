@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative min-h-[85vh] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+    <!-- Memphis Elements -->
+    <div class="absolute inset-0 bg-dots-purple opacity-[0.1]"></div>
+    <div class="absolute bottom-10 right-20 w-48 h-48 memphis-coral blot-float hidden md:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:scale-110 transition-transform"></div>
+    <div class="absolute top-10 left-10 w-64 h-64 memphis-purple blot-float hidden md:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]" style="animation-delay: -3s;"></div>
+    
+    <!-- Plus Marks -->
+    <div class="absolute top-[25%] right-[25%] text-[#fdc500] font-black text-4xl hidden lg:block tracking-widest">+ +</div>
+
+    <div class="w-full max-w-xl relative z-10 slide-up-anim">
+        <!-- Main Form Container -->
+        <div class="bg-white border-[4px] border-slate-900 rounded-[2rem] p-8 md:p-12 shadow-[16px_16px_0px_0px_rgba(30,41,59,1)] hover:shadow-[20px_20px_0px_0px_rgba(30,41,59,1)] transition-all">
+            
+            <div class="text-center mb-10 pb-8 border-b-[4px] border-slate-900">
+                <div class="w-16 h-16 bg-[#b4a3f7] rounded-xl border-[4px] border-slate-900 mx-auto flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] mb-6 transform -rotate-3">
+                    <svg class="w-8 h-8 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase" style="text-shadow: 4px 4px 0px rgba(200,205,215,0.7);">PNR Search</h2>
+                <p class="mt-4 text-[10px] font-black tracking-[0.2em] uppercase text-slate-400">
+                    Locate Official Records
+                </p>
+            </div>
+
+            <form action="{{ url_for('pnr_status') }}" method="POST" class="space-y-8">
+                <div>
+                    <input type="text" name="pnr" placeholder="Enter 10 Digits" required 
+                           class="block w-full text-center text-4xl font-black text-slate-900 bg-slate-50 border-[4px] border-slate-900 rounded-[1.5rem] px-6 py-8 focus:ring-0 focus:border-[#f8827e] transition-all placeholder:text-slate-300 tracking-widest uppercase shadow-[inset_0_4px_4px_rgba(0,0,0,0.05)]">
+                </div>
+                <button type="submit" class="w-full bg-[#f8827e] text-white font-black text-2xl py-6 rounded-[1.5rem] border-[4px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] transition-all hover:translate-y-1 hover:translate-x-1 uppercase tracking-widest">
+                    Track Record
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

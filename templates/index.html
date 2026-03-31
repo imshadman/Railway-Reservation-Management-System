@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Main Memphis Hero -->
+<section class="relative w-full bg-white overflow-hidden min-h-[90vh] flex flex-col justify-center border-b-8 border-slate-900">
+    <!-- Memphis Background Elements (Sourced exactly from inspiration) -->
+    <div class="absolute top-10 left-10 w-64 h-64 bg-dots opacity-[0.08] hidden lg:block"></div>
+    <div class="absolute bottom-10 right-10 w-80 h-80 bg-dots-purple opacity-[0.15] hidden lg:block"></div>
+    
+    <!-- Solid Memphis Blobs with thick borders like vector outlines -->
+    <div class="absolute top-24 right-[10%] w-56 h-56 memphis-coral blot-float hidden lg:block border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]"></div>
+    <div class="absolute bottom-24 left-[5%] w-72 h-72 memphis-purple blot-float hidden lg:block border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)]" style="animation-delay: -4s;"></div>
+
+    <!-- Yellow Memphis ZigZags -->
+    <svg class="absolute top-1/3 left-[20%] w-40 h-20 text-[#fdc500] hidden xl:block animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 100 30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 15 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 10 10"></path>
+    </svg>
+    <svg class="absolute bottom-1/4 right-[25%] w-32 h-16 text-[#fdc500] hidden lg:block blot-float" style="animation-delay: -2s;" fill="none" stroke="currentColor" viewBox="0 0 100 30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 20 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10 l10 -10 10 10"></path>
+    </svg>
+
+    <!-- Plus Marks -->
+    <div class="absolute top-[25%] left-[30%] text-[#f8827e] font-black text-4xl hidden lg:block tracking-widest">+ +</div>
+    <div class="absolute bottom-[20%] right-[40%] text-[#b4a3f7] font-black text-4xl hidden lg:block tracking-widest">+ +</div>
+
+    <!-- Central Typography & Search Element -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-10">
+        <!-- Hero Title -->
+        <h1 class="text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[11rem] font-black leading-[0.8] tracking-tighter text-slate-900 mb-16" style="text-shadow: 12px 12px 0px rgba(200,205,215,0.7);">
+            RailSync
+        </h1>
+
+        <!-- Bold Memphis Search Widget -->
+        <div class="max-w-5xl mx-auto bg-white border-[4px] border-slate-900 rounded-[2.5rem] p-4 md:p-6 shadow-[16px_16px_0px_0px_rgba(30,41,59,1)] hover:shadow-[20px_20px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 transition-all">
+            <form action="{{ url_for('search') }}" method="POST" class="flex flex-col lg:flex-row items-center gap-4 relative">
+                
+                <!-- Station Input Container -->
+                <div class="flex-1 flex flex-col md:flex-row items-center w-full gap-4 relative bg-slate-50 border-4 border-slate-900 rounded-[1.5rem] p-2">
+                    
+                    <div class="flex-1 w-full relative px-4 py-2">
+                        <label class="block text-[12px] font-black text-[#f8827e] uppercase mb-1 tracking-widest">Departure</label>
+                        <select name="source" id="source" required class="block w-full text-2xl font-black text-slate-900 bg-transparent border-0 focus:ring-0 p-0 text-left appearance-none cursor-pointer">
+                            <option value="" disabled selected>Start Station</option>
+                            {% for st in stations %}
+                                <option value="{{ st.station_code }}">{{ st.station_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Swap Button -->
+                    <div class="w-14 h-14 bg-[#fdc500] border-4 border-slate-900 rounded-full flex items-center justify-center text-slate-900 z-10 md:static absolute top-1/2 left-1/2 -ms-7 -mt-7 hover:rotate-180 transition-transform duration-500 cursor-pointer shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]" onclick="swapStations()">
+                        <svg class="w-6 h-6 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </div>
+
+                    <div class="flex-1 w-full relative px-4 py-2">
+                        <label class="block text-[12px] font-black text-[#b4a3f7] uppercase mb-1 tracking-widest text-left">Destination</label>
+                        <select name="destination" id="destination" required class="block w-full text-2xl font-black text-slate-900 bg-transparent border-0 focus:ring-0 p-0 text-left appearance-none cursor-pointer">
+                            <option value="" disabled selected>End Station</option>
+                            {% for st in stations %}
+                                <option value="{{ st.station_code }}">{{ st.station_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Date Selection -->
+                <div class="lg:w-72 w-full bg-slate-50 border-4 border-slate-900 rounded-[1.5rem] p-2 flex items-center cursor-pointer" onclick="document.getElementById('date').showPicker()">
+                    <div class="px-4 py-2 flex-1 relative">
+                        <label class="block text-[12px] font-black text-[#f8827e] uppercase mb-1 tracking-widest">Travel Date</label>
+                        <input type="date" name="date" id="date" required class="block w-full text-xl font-black text-slate-900 bg-transparent border-0 focus:ring-0 p-0 appearance-none cursor-pointer placeholder-slate-400">
+                    </div>
+                    <div class="w-12 h-12 bg-[#b4a3f7] border-[3px] border-slate-900 rounded-xl flex items-center justify-center text-white mr-2 shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">
+                        <svg class="w-6 h-6 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Memphis Action Button -->
+                <button type="submit" class="w-full lg:w-48 bg-[#f8827e] text-white font-black text-xl py-6 rounded-[1.5rem] border-4 border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] hover:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:translate-y-1 hover:translate-x-1 transition-all">
+                    PUNCH IT
+                </button>
+            </form>
+        </div>
+        
+        <!-- Quick Nav Elements directly under Search -->
+        <div class="mt-16 flex flex-wrap justify-center gap-6">
+            <a href="{{ url_for('dashboard') }}" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-20 h-20 bg-white border-4 border-slate-900 rounded-[1.5rem] flex items-center justify-center text-[#f8827e] group-hover:-translate-y-2 group-hover:shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] transition-all memphis-coral bg-transparent">
+                    <svg class="w-10 h-10 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <span class="mt-3 text-[14px] font-black text-slate-900 uppercase tracking-widest">Bookings</span>
+            </a>
+            
+            <a href="{{ url_for('pnr_status') }}" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-20 h-20 bg-white border-4 border-slate-900 rounded-[1.5rem] flex items-center justify-center text-[#b4a3f7] group-hover:-translate-y-2 group-hover:shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] transition-all memphis-purple bg-transparent">
+                    <svg class="w-10 h-10 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <span class="mt-3 text-[14px] font-black text-slate-900 uppercase tracking-widest">PNR Status</span>
+            </a>
+
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin') }}" class="flex flex-col items-center group cursor-pointer">
+                <div class="w-20 h-20 bg-white border-4 border-slate-900 rounded-[1.5rem] flex items-center justify-center text-slate-900 group-hover:-translate-y-2 group-hover:shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] transition-all" style="border-radius: 50% 40% 60% 40% / 40% 50% 40% 60%;">
+                    <svg class="w-10 h-10 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <span class="mt-3 text-[14px] font-black text-slate-900 uppercase tracking-widest">Admin</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<script>
+    // Station Swap
+    function swapStations() {
+        const s = document.getElementById('source');
+        const d = document.getElementById('destination');
+        const temp = s.value;
+        s.value = d.value;
+        d.value = temp;
+    }
+
+    // Date Pill Selection (Paytm Style)
+    const pillsContainer = document.getElementById('datePills');
+    const dateInput = document.getElementById('date');
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    for(let i=0; i<6; i++) {
+        let d = new Date();
+        d.setDate(d.getDate() + i);
+        let dateStr = d.toISOString().split('T')[0];
+        
+        let pill = document.createElement('div');
+        pill.className = `flex flex-col items-center justify-center min-w-[54px] h-12 border rounded-lg cursor-pointer transition select-none ${i === 0 ? 'border-[#00baf2] bg-[#e6f8fe]' : 'border-slate-100 bg-slate-50 hover:bg-white hover:border-slate-300'}`;
+        pill.innerHTML = `
+            <span class="text-[10px] font-black uppercase tracking-widest ${i === 0 ? 'text-[#00baf2]' : 'text-slate-400'}">${d.getDate()} ${months[d.getMonth()]}</span>
+            <span class="text-[9px] font-bold ${i === 0 ? 'text-[#00baf2]' : 'text-slate-500'}">${i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : days[d.getDay()])}</span>
+        `;
+        
+        pill.onclick = () => {
+            Array.from(pillsContainer.children).forEach(p => {
+                p.classList.remove('border-[#00baf2]', 'bg-[#e6f8fe]');
+                p.classList.add('border-slate-100', 'bg-slate-50');
+                p.querySelectorAll('span').forEach((s, idx) => {
+                    s.classList.remove('text-[#00baf2]');
+                    s.classList.add(idx === 0 ? 'text-slate-400' : 'text-slate-500');
+                });
+            });
+            pill.classList.add('border-[#00baf2]', 'bg-[#e6f8fe]');
+            pill.querySelectorAll('span').forEach(s => s.classList.add('text-[#00baf2]'));
+            dateInput.value = dateStr;
+        };
+        
+        if(i === 0) dateInput.value = dateStr;
+        pillsContainer.appendChild(pill);
+    }
+</script>
+
+{% endblock %}

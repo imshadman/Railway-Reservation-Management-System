@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="relative min-h-screen bg-white overflow-hidden py-16">
+    <!-- Memphis Background -->
+    <div class="absolute inset-0 bg-dots opacity-[0.08]"></div>
+    <div class="absolute top-10 right-20 w-48 h-48 memphis-coral hidden lg:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] rotate-12 -z-10"></div>
+    <div class="absolute bottom-10 left-10 w-64 h-64 memphis-purple hidden lg:block border-[3px] border-slate-900 shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] -rotate-6 -z-10"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 slide-up-anim">
+        <div class="bg-white border-[3px] border-slate-900 rounded-[1.5rem] p-6 md:p-8 shadow-[12px_12px_0px_0px_rgba(30,41,59,1)]">
+            
+            <div class="border-b-[3px] border-slate-900 pb-6 mb-8 text-center relative">
+                <div class="w-14 h-14 bg-[#fdc500] rounded-xl border-[3px] border-slate-900 mx-auto flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] mb-4 transform -rotate-3">
+                    <svg class="w-7 h-7 text-slate-900 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-2 tracking-tighter uppercase">Passenger Details</h2>
+                <div class="flex flex-col sm:flex-row items-center justify-center text-slate-500 font-black tracking-widest text-[12px] uppercase mt-4 gap-4">
+                    <span class="bg-[#f8827e] text-white px-3 py-1 border-[2px] border-slate-900 rounded shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">{{ train_code }}</span>
+                    <span>{{ src }} <strong class="text-[#f8827e]">→</strong> {{ dest }}</span>
+                    <span class="bg-[#b4a3f7] text-slate-900 px-3 py-1 border-[2px] border-slate-900 rounded shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">{{ date }}</span>
+                </div>
+            </div>
+
+            <form action="{{ url_for('booking') }}" method="POST" id="bookingForm">
+                <input type="hidden" name="form_render_time" value="{{ form_render_time }}">
+                <input type="hidden" name="train_code" value="{{ train_code }}">
+                <input type="hidden" name="src" value="{{ src }}">
+                <input type="hidden" name="dest" value="{{ dest }}">
+                <input type="hidden" name="date" value="{{ date }}">
+                <input type="hidden" name="base_price" value="{{ base_price }}">
+
+                <div id="passengers-container">
+                    <!-- Passenger 1 -->
+                    <div class="bg-slate-50 border-[2px] border-slate-900 rounded-xl p-5 mb-4 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] group">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-8 h-8 bg-[#b4a3f7] rounded-full border-[2px] border-slate-900 flex items-center justify-center font-black text-lg text-slate-900">1</div>
+                            <h3 class="font-black text-slate-900 text-lg uppercase tracking-tight">Main Traveler</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-[#f8827e] uppercase tracking-widest mb-1.5">Full Name</label>
+                                <input type="text" name="pname_1" required class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#f8827e] focus:border-[#f8827e]">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-[#f8827e] uppercase tracking-widest mb-1.5">Age</label>
+                                <input type="number" name="page_1" required min="1" max="120" class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#f8827e] focus:border-[#f8827e]">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-[#f8827e] uppercase tracking-widest mb-1.5">Gender</label>
+                                <select name="pgender_1" required class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#f8827e] focus:border-[#f8827e]">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mb-10">
+                    <button type="button" id="add-btn" class="text-[12px] font-black text-slate-900 uppercase tracking-widest bg-[#fdc500] hover:bg-[#eab300] border-[3px] border-slate-900 px-6 py-3 rounded-full flex items-center shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] active:translate-y-1 active:shadow-none transition-all">
+                        <svg class="w-5 h-5 mr-2 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add Another Passenger
+                    </button>
+                </div>
+
+                <div class="mt-6 border-t-[3px] border-slate-900 pt-6 text-center">
+                    <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Base Fare per Passenger</h3>
+                    <div class="text-3xl font-black text-slate-900 mb-6">₹{{ "{:,.2f}".format(base_price|float) }}</div>
+                    
+                    <button type="submit" id="submitBtn" class="w-full md:w-max px-12 py-4 bg-[#b4a3f7] hover:bg-[#a392e6] text-slate-900 font-black text-lg md:text-xl rounded-xl border-[3px] border-slate-900 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] hover:shadow-[2px_2px_0px_0px_rgba(30,41,59,1)] transition-all hover:translate-y-1 hover:translate-x-1 uppercase tracking-widest">
+                        Proceed to Seat Map
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pCount = 1;
+    document.getElementById('add-btn').addEventListener('click', () => {
+        pCount++;
+        if(pCount > 6) { alert("Max 6 passengers allowed."); return; }
+        
+        const container = document.getElementById('passengers-container');
+        const html = `
+            <div class="bg-slate-50 border-[2px] border-slate-900 rounded-xl p-5 mb-4 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] slide-up-anim" style="animation-delay: 0s;">
+                <div class="flex items-center space-x-3 mb-4 border-b-[2px] border-slate-900/10 pb-3">
+                    <div class="w-8 h-8 bg-white rounded-full border-[2px] border-slate-900 flex items-center justify-center font-black text-lg text-slate-900">${pCount}</div>
+                    <h3 class="font-black text-slate-900 text-lg uppercase tracking-tight">Traveler ${pCount}</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Full Name</label>
+                        <input type="text" name="pname_${pCount}" required class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#b4a3f7] focus:border-[#b4a3f7]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Age</label>
+                        <input type="number" name="page_${pCount}" required min="1" max="120" class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#b4a3f7] focus:border-[#b4a3f7]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1.5">Gender</label>
+                        <select name="pgender_${pCount}" required class="w-full px-3 py-2 border-[2px] border-slate-900 rounded-lg bg-white text-slate-900 font-bold text-sm focus:ring-[#b4a3f7] focus:border-[#b4a3f7]">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
+    });
+</script>
+{% endblock %}
